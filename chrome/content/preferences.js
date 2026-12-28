@@ -809,6 +809,11 @@
     }
 
     bindSelectPref("zft-collision-mode", "collisionMode", null);
+    const collisionEl = $("zft-collision-mode");
+    if (collisionEl && collisionEl.value !== "overwrite" && collisionEl.value !== "skip") {
+      collisionEl.value = "overwrite";
+      exporter.setPref("collisionMode", "overwrite");
+    }
     bindSelectPref("zft-missing-citekey", "missingCitekeyFallback", null);
     bindCheckboxPref("zft-include-attachment-direct", "includeAttachmentDirect", null);
     bindCheckboxPref("zft-auto-index", "autoIndexIfMissing", null);

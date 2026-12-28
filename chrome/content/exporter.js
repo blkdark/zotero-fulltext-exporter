@@ -225,7 +225,7 @@ var FullTextExporter = (function () {
       stripAccents: Boolean(getPref("stripAccents", false)),
       maxLength: Math.max(10, Math.min(240, parseInt(getPref("maxLength", 100), 10) || 100)),
       collapseSeparators: Boolean(getPref("collapseSeparators", true)),
-      collisionMode: String(getPref("collisionMode", "overwrite") || "overwrite"),
+      collisionMode: getPref("collisionMode", "overwrite") === "skip" ? "skip" : "overwrite",
       missingCitekeyFallback: String(getPref("missingCitekeyFallback", "skip") || "skip"),
       includeAttachmentDirect: Boolean(getPref("includeAttachmentDirect", true)),
       autoIndexIfMissing: Boolean(getPref("autoIndexIfMissing", false)),
@@ -933,42 +933,17 @@ var FullTextExporter = (function () {
   }
 
   async function resolveUniqueDestination(destDir, data, config, usedPaths) {
-    let fileName = buildOutputFileName(data, config, "");
-    let destPath = PathUtils.join(destDir, fileName);
-
-    const exists = async (p) => usedPaths.has(p.toLowerCase()) || (await IOUtils.exists(p));
-
-    if (config.collisionMode === "overwrite") {
-      return { destPath, fileName, skipped: false };
-    }
-
-    if (!(await exists(destPath))) {
-      return { destPath, fileName, skipped: false };
-    }
+    const fileName = buildOutputFileName(data, config, "");
+    const destPath = PathUtils.join(destDir, fileName);
 
     if (config.collisionMode === "skip") {
-      return { destPath, fileName, skipped: true };
-    }
-
-    if (config.collisionMode === "append_attachmentKey" && data.attachmentKey) {
-      fileName = buildOutputFileName(data, config, `_${data.attachmentKey}`);
-      destPath = PathUtils.join(destDir, fileName);
-      if (!(await exists(destPath))) {
-        return { destPath, fileName, skipped: false };
+      const exists = usedPaths.has(destPath.toLowerCase()) || (await IOUtils.exists(destPath));
+      if (exists) {
+        return { destPath, fileName, skipped: true };
       }
     }
 
-    let counter = 2;
-    while (counter < 1000) {
-      fileName = buildOutputFileName(data, config, `_${counter}`);
-      destPath = PathUtils.join(destDir, fileName);
-      if (!(await exists(destPath))) {
-        return { destPath, fileName, skipped: false };
-      }
-      counter += 1;
-    }
-
-    return { destPath, fileName, skipped: true };
+    return { destPath, fileName, skipped: false };
   }
 
   async function exportItems(options = {}) {

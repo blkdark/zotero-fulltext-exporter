@@ -11,6 +11,16 @@
               "strict_max_version": "10.*"
             }
           }
+        },
+        {
+          "version": "1.4.0",
+          "update_link": "https://github.com/blkdark/zotero-fulltext-exporter/releases/download/v1.4.0/zotero-fulltext-exporter.xpi",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "7.0",
+              "strict_max_version": "10.*"
+            }
+          }
         }
       ]
     }

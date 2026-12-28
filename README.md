@@ -26,7 +26,7 @@ A native Zotero plugin to export extracted PDF text (`.zotero-ft-cache`) as Mark
 - **Auto-detection & extras**:
   - Automatically detects Zotero's `storage` directory and `.zotero-ft-cache` (with optional custom storage path).
   - Reads `citationKey` from **Better BibTeX**, native Zotero field, or `Extra`, with configurable fallback (`skip`, `itemKey`, or `short title`).
-  - Configurable clipboard copy, collision handling (`overwrite`, `_2`, `_attachmentKey`, or `skip`), and optional auto-indexing when `.zotero-ft-cache` is missing.
+  - Configurable clipboard copy, file conflict handling (`overwrite` or `skip`), and optional auto-indexing when `.zotero-ft-cache` is missing.
 
 ## Installation
 
