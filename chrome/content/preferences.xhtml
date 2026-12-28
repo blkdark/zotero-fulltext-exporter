@@ -1,0 +1,342 @@
+<vbox id="zft-prefs-root"
+      xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+      xmlns:html="http://www.w3.org/1999/xhtml">
+
+  <groupbox>
+    <label><html:h2>FullText Exporter — Destination Folders</html:h2></label>
+    <html:p class="zft-hint">
+      Configure one or more export folders. The folder marked with a star (★) is used when you right-click →
+      <html:strong>Export fullText</html:strong>. All saved folders appear under <html:strong>Export fullText to…</html:strong>.
+    </html:p>
+
+    <html:div id="zft-folders-list" class="zft-folders-list"></html:div>
+
+    <html:div class="zft-row zft-actions-bar">
+      <html:button id="zft-btn-add-folder" type="button" class="zft-btn zft-btn-primary">
+        + Add folder…
+      </html:button>
+      <html:button id="zft-btn-add-blank-folder" type="button" class="zft-btn">
+        + Add manual path
+      </html:button>
+    </html:div>
+
+    <html:div class="zft-divider"></html:div>
+
+    <html:div class="zft-field-block">
+      <html:label class="zft-label" for="zft-custom-storage">
+        Custom Zotero storage path (optional — leave empty for auto-detection):
+      </html:label>
+      <html:div class="zft-input-group">
+        <html:input id="zft-custom-storage" type="text" class="zft-input"
+                    placeholder="e.g., C:\Users\username\Zotero\storage" />
+        <html:button id="zft-btn-browse-storage" type="button" class="zft-btn">
+          Browse…
+        </html:button>
+        <html:button id="zft-btn-clear-storage" type="button" class="zft-btn">
+          Auto
+        </html:button>
+      </html:div>
+    </html:div>
+  </groupbox>
+
+  <groupbox>
+    <label><html:h2>Filename &amp; Template</html:h2></label>
+
+    <html:div class="zft-preview-box">
+      <html:div class="zft-preview-label">Live filename preview (sample data):</html:div>
+      <html:div id="zft-preview-filename" class="zft-preview-value">fullText_@garcia2024learning.md</html:div>
+      <html:div id="zft-preview-path" class="zft-preview-path"></html:div>
+    </html:div>
+
+    <html:div class="zft-presets-row">
+      <html:span class="zft-presets-label">Quick presets:</html:span>
+      <html:button type="button" class="zft-chip zft-preset" data-preset="citekey_at">
+        fullText_@citekey
+      </html:button>
+      <html:button type="button" class="zft-chip zft-preset" data-preset="year_author_title">
+        Year - Author - Title
+      </html:button>
+      <html:button type="button" class="zft-chip zft-preset" data-preset="citekey_year">
+        Citekey (Year)
+      </html:button>
+      <html:button type="button" class="zft-chip zft-preset" data-preset="author_year_key">
+        Author_Year_Citekey
+      </html:button>
+    </html:div>
+
+    <html:div class="zft-grid-name">
+      <html:div class="zft-field-block">
+        <html:label class="zft-label" for="zft-prefix">Prefix</html:label>
+        <html:input id="zft-prefix" type="text" class="zft-input zft-mono" placeholder="fullText_@" />
+      </html:div>
+      <html:div class="zft-field-block">
+        <html:label class="zft-label" for="zft-name-template">Filename template</html:label>
+        <html:input id="zft-name-template" type="text" class="zft-input zft-mono" placeholder="{{citationKey}}" />
+      </html:div>
+      <html:div class="zft-field-block">
+        <html:label class="zft-label" for="zft-suffix">Suffix</html:label>
+        <html:input id="zft-suffix" type="text" class="zft-input zft-mono" placeholder="(optional)" />
+      </html:div>
+      <html:div class="zft-field-block">
+        <html:label class="zft-label" for="zft-extension">Extension</html:label>
+        <html:input id="zft-extension" type="text" class="zft-input zft-mono" placeholder=".md" />
+      </html:div>
+    </html:div>
+
+    <html:div class="zft-field-block">
+      <html:div class="zft-label">
+        Click a field to insert it into the active text box:
+      </html:div>
+      <html:div id="zft-token-palette" class="zft-token-palette"></html:div>
+    </html:div>
+
+    <html:div class="zft-divider"></html:div>
+
+    <html:div class="zft-grid-3">
+      <html:div class="zft-field-block">
+        <html:label class="zft-label" for="zft-space-replacement">Whitespace</html:label>
+        <html:select id="zft-space-replacement" class="zft-select">
+          <html:option value="_">Underscore (_)</html:option>
+          <html:option value="-">Hyphen (-)</html:option>
+          <html:option value=" ">Keep spaces</html:option>
+          <html:option value="">Remove spaces</html:option>
+        </html:select>
+      </html:div>
+      <html:div class="zft-field-block">
+        <html:label class="zft-label" for="zft-case-transform">Case</html:label>
+        <html:select id="zft-case-transform" class="zft-select">
+          <html:option value="none">No change</html:option>
+          <html:option value="lower">lowercase</html:option>
+          <html:option value="upper">UPPERCASE</html:option>
+        </html:select>
+      </html:div>
+      <html:div class="zft-field-block">
+        <html:label class="zft-label" for="zft-max-length">Max length (excl. ext.)</html:label>
+        <html:input id="zft-max-length" type="number" min="10" max="240" class="zft-input" />
+      </html:div>
+    </html:div>
+
+    <html:div class="zft-checks-row">
+      <html:label class="zft-check">
+        <html:input id="zft-strip-accents" type="checkbox" />
+        <html:span>Strip diacritics / accents (e.g., García → Garcia)</html:span>
+      </html:label>
+      <html:label class="zft-check">
+        <html:input id="zft-collapse-separators" type="checkbox" />
+        <html:span>Collapse repeated separators (e.g., __ → _)</html:span>
+      </html:label>
+    </html:div>
+  </groupbox>
+
+  <groupbox>
+    <label><html:h2>Export Options &amp; Clipboard</html:h2></label>
+
+    <html:div class="zft-grid-2">
+      <html:div class="zft-field-block">
+        <html:label class="zft-label" for="zft-collision-mode">If file already exists</html:label>
+        <html:select id="zft-collision-mode" class="zft-select">
+          <html:option value="overwrite">Overwrite</html:option>
+          <html:option value="append_index">Append number (_2, _3…)</html:option>
+          <html:option value="append_attachmentKey">Append attachment key (_KEY)</html:option>
+          <html:option value="skip">Skip existing file</html:option>
+        </html:select>
+      </html:div>
+      <html:div class="zft-field-block">
+        <html:label class="zft-label" for="zft-missing-citekey">If citation key is missing</html:label>
+        <html:select id="zft-missing-citekey" class="zft-select">
+          <html:option value="skip">Skip item</html:option>
+          <html:option value="itemKey">Use Zotero itemKey as fallback</html:option>
+          <html:option value="title">Use short title as fallback</html:option>
+        </html:select>
+      </html:div>
+    </html:div>
+
+    <html:div class="zft-checks-col">
+      <html:label class="zft-check">
+        <html:input id="zft-include-attachment-direct" type="checkbox" />
+        <html:span>Allow exporting by right-clicking directly on a PDF attachment</html:span>
+      </html:label>
+      <html:label class="zft-check">
+        <html:input id="zft-auto-index" type="checkbox" />
+        <html:span>Try indexing the PDF automatically if .zotero-ft-cache is missing</html:span>
+      </html:label>
+      <html:label class="zft-check">
+        <html:input id="zft-show-notification" type="checkbox" />
+        <html:span>Show toast notification when export finishes</html:span>
+      </html:label>
+      <html:label class="zft-check zft-check-strong">
+        <html:input id="zft-prepend-frontmatter" type="checkbox" />
+        <html:span>Prepend YAML frontmatter with metadata to exported Markdown</html:span>
+      </html:label>
+    </html:div>
+
+    <html:div id="zft-yaml-options" class="zft-yaml-panel" hidden="hidden">
+      <html:div class="zft-yaml-header">
+        <html:strong>YAML Frontmatter Settings</html:strong>
+        <html:div class="zft-row">
+          <html:button id="zft-yaml-preset-basic" type="button" class="zft-btn zft-btn-sm">Basic</html:button>
+          <html:button id="zft-yaml-preset-all" type="button" class="zft-btn zft-btn-sm">All</html:button>
+          <html:button id="zft-yaml-preset-none" type="button" class="zft-btn zft-btn-sm">None</html:button>
+        </html:div>
+      </html:div>
+
+      <html:div class="zft-label">Fields to include:</html:div>
+      <html:div id="zft-yaml-fields-grid" class="zft-yaml-fields-grid"></html:div>
+
+      <html:div class="zft-divider"></html:div>
+
+      <html:div class="zft-grid-2">
+        <html:div class="zft-field-block">
+          <html:label class="zft-label" for="zft-yaml-authors-format">Authors format</html:label>
+          <html:select id="zft-yaml-authors-format" class="zft-select">
+            <html:option value="list_full">YAML list (- "First Last")</html:option>
+            <html:option value="list_last_first">YAML list (- "Last, First")</html:option>
+            <html:option value="list_last">YAML list (- "Last")</html:option>
+            <html:option value="text_full">Text ("First Last, …")</html:option>
+            <html:option value="text_last_first">Text ("Last, First; …")</html:option>
+            <html:option value="text_last">Text ("Last, …")</html:option>
+          </html:select>
+        </html:div>
+        <html:div class="zft-field-block">
+          <html:label class="zft-label" for="zft-yaml-tags-format">Tags format</html:label>
+          <html:select id="zft-yaml-tags-format" class="zft-select">
+            <html:option value="list">Multiline YAML list</html:option>
+            <html:option value="inline">Inline list (["tag1", "tag2"])</html:option>
+          </html:select>
+        </html:div>
+      </html:div>
+
+      <html:div class="zft-checks-row">
+        <html:label class="zft-check">
+          <html:input id="zft-yaml-citekey-at" type="checkbox" />
+          <html:span>Prefix citationKey with <html:code>@</html:code> (e.g., <html:code>"@garcia2024learning"</html:code>)</html:span>
+        </html:label>
+        <html:label class="zft-check">
+          <html:input id="zft-yaml-skip-empty" type="checkbox" />
+          <html:span>Omit empty fields</html:span>
+        </html:label>
+      </html:div>
+
+      <html:div class="zft-field-block">
+        <html:label class="zft-label" for="zft-yaml-extra">
+          Extra custom YAML properties (one per line, supports <html:code>{{field}}</html:code> tokens):
+        </html:label>
+        <html:textarea id="zft-yaml-extra" class="zft-textarea zft-mono" rows="3"
+                       placeholder="status: unread&#10;source: zotero&#10;cite: &quot;[@{{citationKey}}]&quot;"></html:textarea>
+      </html:div>
+
+      <html:div class="zft-field-block">
+        <html:label class="zft-label" for="zft-yaml-after-header">
+          Optional heading or text right after YAML (supports <html:code>{{field}}</html:code>):
+        </html:label>
+        <html:input id="zft-yaml-after-header" type="text" class="zft-input zft-mono"
+                    placeholder="e.g., # {{title}}" />
+      </html:div>
+
+      <html:div class="zft-field-block">
+        <html:div class="zft-label">YAML block preview:</html:div>
+        <html:pre id="zft-yaml-preview" class="zft-yaml-preview"></html:pre>
+      </html:div>
+    </html:div>
+
+    <html:div class="zft-divider"></html:div>
+
+    <html:label class="zft-check">
+      <html:input id="zft-copy-clipboard" type="checkbox" />
+      <html:span>Copy exported item data to clipboard</html:span>
+    </html:label>
+    <html:div class="zft-field-block">
+      <html:label class="zft-label" for="zft-clipboard-template">
+        Clipboard line format:
+      </html:label>
+      <html:input id="zft-clipboard-template" type="text" class="zft-input zft-mono"
+                  placeholder="{{parentKey}},{{citationKey}},{{attachmentKey}}" />
+      <html:div id="zft-clipboard-preview" class="zft-hint zft-mono"></html:div>
+    </html:div>
+  </groupbox>
+
+  <groupbox>
+    <label><html:h2>Scan Markdown Folders &amp; Tag in Zotero</html:h2></label>
+    <html:p class="zft-hint">
+      Choose the folders to scan (independent from your export destination folders). Matching files and
+      subfolders will be linked to Zotero items and synced with the tag specified below.
+    </html:p>
+
+    <html:div class="zft-label">Folders to scan:</html:div>
+    <html:div id="zft-scan-folders-list" class="zft-folders-list"></html:div>
+
+    <html:div class="zft-row zft-actions-bar">
+      <html:button id="zft-btn-add-scan-folder" type="button" class="zft-btn zft-btn-primary">
+        + Add folder to scan…
+      </html:button>
+      <html:button id="zft-btn-add-blank-scan-folder" type="button" class="zft-btn">
+        + Add manual path
+      </html:button>
+    </html:div>
+
+    <html:div class="zft-divider"></html:div>
+
+    <html:div class="zft-grid-2">
+      <html:div class="zft-field-block">
+        <html:label class="zft-label" for="zft-scan-tag">Zotero tag to apply</html:label>
+        <html:input id="zft-scan-tag" type="text" class="zft-input" placeholder="e.g., fulltext" />
+      </html:div>
+      <html:div class="zft-field-block">
+        <html:label class="zft-label" for="zft-scan-extensions">File extensions</html:label>
+        <html:input id="zft-scan-extensions" type="text" class="zft-input zft-mono" placeholder=".md" />
+      </html:div>
+    </html:div>
+
+    <html:div class="zft-checks-col">
+      <html:label class="zft-check">
+        <html:input id="zft-scan-subfolders" type="checkbox" />
+        <html:span>Include subfolders (recursive scan)</html:span>
+      </html:label>
+      <html:label class="zft-check">
+        <html:input id="zft-scan-match-yaml" type="checkbox" />
+        <html:span>Match by YAML frontmatter (<html:code>itemKey</html:code>, <html:code>attachmentKey</html:code>, <html:code>citationKey</html:code>, <html:code>doi</html:code>)</html:span>
+      </html:label>
+      <html:label class="zft-check">
+        <html:input id="zft-scan-match-filename" type="checkbox" />
+        <html:span>Match by filename (current template and <html:code>@citekey</html:code>)</html:span>
+      </html:label>
+      <html:label class="zft-check">
+        <html:input id="zft-scan-skip-tagged" type="checkbox" />
+        <html:span>Skip items that already have this tag</html:span>
+      </html:label>
+      <html:label class="zft-check">
+        <html:input id="zft-scan-remove-missing" type="checkbox" />
+        <html:span>Remove this tag from items that no longer have a matching file in the scanned folders</html:span>
+      </html:label>
+      <html:label class="zft-check zft-check-strong">
+        <html:input id="zft-tag-on-export" type="checkbox" />
+        <html:span>Automatically add this tag to each item when exporting</html:span>
+      </html:label>
+    </html:div>
+
+    <html:div class="zft-row zft-actions-bar">
+      <html:button id="zft-btn-scan-preview" type="button" class="zft-btn">
+        Preview only (dry run)
+      </html:button>
+      <html:button id="zft-btn-scan-apply" type="button" class="zft-btn zft-btn-primary">
+        Scan and sync tag
+      </html:button>
+    </html:div>
+
+    <html:div id="zft-scan-results" class="zft-scan-results" hidden="hidden"></html:div>
+  </groupbox>
+
+  <groupbox>
+    <label><html:h2>Available Template Fields</html:h2></label>
+    <html:p class="zft-hint">
+      You can also apply optional modifiers inside any token:
+      <html:code>{{title:40}}</html:code> (truncate to 40 characters),
+      <html:code>{{title|lower}}</html:code>,
+      <html:code>{{firstAuthor|upper}}</html:code>,
+      <html:code>{{title|ascii}}</html:code>, or
+      <html:code>{{title:30|slug}}</html:code>.
+    </html:p>
+    <html:div id="zft-fields-table-wrap" class="zft-fields-table-wrap"></html:div>
+  </groupbox>
+
+</vbox>

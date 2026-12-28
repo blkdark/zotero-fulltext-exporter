@@ -1,0 +1,459 @@
+#zft-prefs-root {
+  max-width: 790px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+#zft-prefs-root groupbox {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+}
+
+.zft-hint {
+  margin: 4px 0 10px 0;
+  opacity: 0.82;
+  font-size: 12px;
+}
+
+.zft-hint-inline {
+  font-size: 12px;
+  opacity: 0.82;
+  white-space: nowrap;
+}
+
+.zft-divider {
+  border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  margin: 12px 0;
+}
+
+.zft-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+}
+
+.zft-label {
+  display: block;
+  font-weight: 600;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.zft-field-block {
+  margin-bottom: 10px;
+  min-width: 0;
+}
+
+.zft-input,
+.zft-select,
+.zft-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px 8px;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  background: var(--material-background, Field);
+  color: inherit;
+  font-size: 12.5px;
+}
+
+.zft-textarea {
+  resize: vertical;
+  min-height: 62px;
+  line-height: 1.4;
+}
+
+.zft-input-sm {
+  padding: 3px 7px;
+  font-size: 11.5px;
+}
+
+.zft-input-group {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.zft-input-group .zft-input {
+  flex: 1 1 auto;
+}
+
+.zft-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.zft-actions-bar {
+  margin-top: 8px;
+}
+
+.zft-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.zft-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.zft-grid-name {
+  display: grid;
+  grid-template-columns: 1fr 2.2fr 1fr 0.7fr;
+  gap: 10px;
+}
+
+.zft-btn {
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  color: inherit;
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.zft-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.zft-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.zft-btn-sm {
+  padding: 3px 8px;
+  font-size: 11.5px;
+}
+
+.zft-btn-primary {
+  background: #2f6feb;
+  border-color: #2f6feb;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.zft-btn-primary:hover:not(:disabled) {
+  background: #255cd1;
+}
+
+.zft-btn-star-active {
+  background: color-mix(in srgb, #d97706 20%, transparent);
+  border-color: #d97706;
+  font-weight: 600;
+}
+
+.zft-btn-danger {
+  color: #c62828;
+  border-color: color-mix(in srgb, #c62828 40%, transparent);
+}
+
+.zft-folders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zft-empty-state {
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px dashed color-mix(in srgb, currentColor 25%, transparent);
+  opacity: 0.8;
+  font-size: 12px;
+}
+
+.zft-folder-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  background: color-mix(in srgb, currentColor 3%, transparent);
+}
+
+.zft-folder-card.is-default {
+  border-color: #d97706;
+  background: color-mix(in srgb, #d97706 6%, transparent);
+}
+
+.zft-folder-header {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.zft-folder-name {
+  flex: 1 1 auto;
+  font-weight: 600;
+}
+
+.zft-folder-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.zft-folder-subrow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.zft-folder-subrow .zft-input {
+  flex: 1 1 auto;
+}
+
+.zft-preview-box {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, #2f6feb 35%, transparent);
+  background: color-mix(in srgb, #2f6feb 8%, transparent);
+  margin-bottom: 10px;
+}
+
+.zft-preview-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.78;
+  margin-bottom: 3px;
+}
+
+.zft-preview-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 14px;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.zft-preview-path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 11.5px;
+  opacity: 0.75;
+  margin-top: 2px;
+  word-break: break-all;
+}
+
+.zft-presets-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.zft-presets-label {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.zft-token-palette {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  background: color-mix(in srgb, currentColor 2.5%, transparent);
+}
+
+.zft-token-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.zft-token-group-name {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.72;
+  margin-right: 4px;
+}
+
+.zft-chip {
+  padding: 2px 7px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.zft-chip:hover {
+  border-color: #2f6feb;
+  background: color-mix(in srgb, #2f6feb 14%, transparent);
+}
+
+.zft-checks-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 4px 0 8px 0;
+}
+
+.zft-checks-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.zft-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.zft-check-sm {
+  font-size: 11.5px;
+}
+
+.zft-check-strong {
+  font-weight: 600;
+}
+
+.zft-yaml-panel {
+  margin: 8px 0 4px 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, #2f6feb 30%, transparent);
+  background: color-mix(in srgb, #2f6feb 5%, transparent);
+}
+
+.zft-yaml-panel[hidden] {
+  display: none !important;
+}
+
+.zft-yaml-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.zft-yaml-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px 10px;
+  margin-bottom: 4px;
+}
+
+.zft-yaml-preview {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  background: var(--material-background, Field);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 11.5px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.zft-scan-results {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  background: color-mix(in srgb, currentColor 3%, transparent);
+}
+
+.zft-scan-results[hidden] {
+  display: none !important;
+}
+
+.zft-scan-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.zft-stat-pill {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, #2f6feb 30%, transparent);
+  background: color-mix(in srgb, #2f6feb 7%, transparent);
+  min-width: 78px;
+}
+
+.zft-stat-num {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.zft-stat-label {
+  font-size: 11px;
+  opacity: 0.78;
+}
+
+.zft-scan-warn {
+  color: #b45309;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.zft-scan-unmatched {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.zft-scan-unmatched summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.zft-unmatched-list {
+  margin: 6px 0 0 18px;
+  padding: 0;
+  max-height: 160px;
+  overflow-y: auto;
+  font-size: 11.5px;
+}
+
+.zft-fields-table-wrap {
+  max-height: 280px;
+  overflow-y: auto;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 6px;
+}
+
+.zft-fields-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.zft-fields-table th,
+.zft-fields-table td {
+  text-align: left;
+  padding: 5px 8px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  vertical-align: top;
+}
+
+.zft-fields-table th {
+  position: sticky;
+  top: 0;
+  background: var(--material-background, Field);
+  font-weight: 600;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}

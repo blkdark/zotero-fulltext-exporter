@@ -1,0 +1,11 @@
+fulltext-exporter-menu-export =
+    .label = Exportar fullText
+fulltext-exporter-menu-export-to =
+    .label = Exportar fullText a…
+fulltext-exporter-menu-pick-folder =
+    .label = Elegir carpeta…
+fulltext-exporter-menu-open-prefs =
+    .label = Configurar FullText Exporter…
+fulltext-exporter-menu-no-folders =
+    .label = (Sin carpetas guardadas)
+fulltext-exporter-prefs-title = FullText Exporter
