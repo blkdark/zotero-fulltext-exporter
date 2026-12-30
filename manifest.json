@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "FullText Exporter",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Export Zotero .zotero-ft-cache PDF text as Markdown with custom destination folders, filename templates, YAML frontmatter, and recursive folder tag syncing.",
   "author": "blkdark",
   "homepage_url": "https://github.com/blkdark/zotero-fulltext-exporter",
@@ -14,7 +14,7 @@
       "id": "fulltext-exporter@zotero.local",
       "update_url": "https://raw.githubusercontent.com/blkdark/zotero-fulltext-exporter/main/updates.json",
       "strict_min_version": "7.0",
-      "strict_max_version": "10.*"
+      "strict_max_version": "11.0.*"
     }
   }
 }

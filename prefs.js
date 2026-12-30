@@ -1,4 +1,4 @@
-// Default preferences for FullText Exporter (Zotero 7–10)
+// Default preferences for FullText Exporter (Zotero 7–11)
 // Saved export destination folders as JSON: [{ "id": "...", "name": "...", "path": "...", "subfolderTemplate": "" }]
 pref("extensions.zotero.fulltext-exporter.folders", "[]");
 pref("extensions.zotero.fulltext-exporter.defaultFolderId", "");

@@ -1,4 +1,4 @@
-# FullText Exporter (Zotero 7–10 Plugin)
+# FullText Exporter (Zotero 7–11 Plugin)
 
 A native Zotero plugin to export extracted PDF text (`.zotero-ft-cache`) as Markdown (`.md` or any custom extension) with customizable destination folders, filename templates, YAML frontmatter, and recursive folder tag syncing.
 
