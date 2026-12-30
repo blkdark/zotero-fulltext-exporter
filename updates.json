@@ -25,6 +25,7 @@
         {
           "version": "1.4.1",
           "update_link": "https://github.com/blkdark/zotero-fulltext-exporter/releases/download/v1.4.1/zotero-fulltext-exporter.xpi",
+          "update_hash": "sha256:13db0f8e7b50f4677d0550d44b32b8d44ff395ae7124414d691700bdfe9f1699",
           "applications": {
             "zotero": {
               "strict_min_version": "7.0",
